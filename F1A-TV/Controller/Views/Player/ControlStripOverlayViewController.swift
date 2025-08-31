@@ -17,7 +17,7 @@ class ControlStripOverlayViewController: BaseViewController {
     var removeChannelButton: UIButton?
     var addChannelButton: UIButton?
     var muteChannelButton: UIButton?
-    var volumeSlider: TvOSSlider?
+    var volumeSlider: PlatformSlider?
     var enterFullScreenButton: UIButton?
     var rewindButton: UIButton?
     var playPauseButton: UIButton?
@@ -42,9 +42,15 @@ class ControlStripOverlayViewController: BaseViewController {
         swipeDownRecognizer.direction = .down
         self.view.addGestureRecognizer(swipeDownRecognizer)
         
+        #if os(tvOS)
         let playPauseGesture = UITapGestureRecognizer(target: self, action: #selector(self.playPausePressed))
         playPauseGesture.allowedPressTypes = [NSNumber(value: UIPress.PressType.playPause.rawValue)]
         self.view.addGestureRecognizer(playPauseGesture)
+        #else
+        // iOS-specific gesture handling
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(self.playPausePressed))
+        self.view.addGestureRecognizer(tapGesture)
+        #endif
         
         self.setupControlBar()
         self.addContentToControlsBar()
@@ -213,10 +219,12 @@ class ControlStripOverlayViewController: BaseViewController {
     func setupVolumeSlider() {
         let sliderWidth: CGFloat = 200
         
-        self.volumeSlider = TvOSSlider()
+        self.volumeSlider = PlatformSlider()
+        #if os(tvOS)
         self.volumeSlider?.stepValue = 1/16
-        self.volumeSlider?.minimumTrackTintColor = ConstantsUtil.brandingRed
         self.volumeSlider?.expectedLayoutWidth = sliderWidth //We set this to 200 to calculate the the x before we actually have the frame
+        #endif
+        self.volumeSlider?.minimumTrackTintColor = ConstantsUtil.brandingRed
         self.volumeSlider?.value = self.playerItem?.player?.volume ?? 0
         NSLayoutConstraint.activate([
             (self.volumeSlider ?? UIView()).widthAnchor.constraint(equalToConstant: sliderWidth)
@@ -300,8 +308,23 @@ class ControlStripOverlayViewController: BaseViewController {
         CredentialHelper.setPlayerSettings(playerSettings: playerSettings)
     }
     
-    @objc func volumeSliderChanged(slider: TvOSSlider) {
-        let newVolume = slider.value
+    @objc func volumeSliderChanged(slider: UIControl) {
+        let newVolume: Float
+        #if os(tvOS)
+        if let tvSlider = slider as? TvOSSlider {
+            newVolume = tvSlider.value
+        } else {
+            newVolume = 0
+        }
+        #else
+        if let iosSlider = slider as? UISlider {
+            newVolume = iosSlider.value
+        } else if let platformSlider = slider as? PlatformSlider {
+            newVolume = platformSlider.value
+        } else {
+            newVolume = 0
+        }
+        #endif
         self.playerItem?.player?.volume = newVolume
         
         var playerSettings = CredentialHelper.getPlayerSettings()

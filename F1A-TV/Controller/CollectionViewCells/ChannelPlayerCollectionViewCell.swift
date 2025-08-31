@@ -39,7 +39,20 @@ class ChannelPlayerCollectionViewCell: BaseCollectionViewCell {
         self.subtitleLabel.isHidden = true
         
         NotificationCenter.default.addObserver(self, selector: #selector(self.userInterfaceStyleChanged), name: .userInterfaceStyleChanged, object: nil)
+        
+        #if os(iOS)
+        // Add tap gesture for iOS
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(self.cellTapped))
+        self.addGestureRecognizer(tapGesture)
+        #endif
     }
+    
+    #if os(iOS)
+    @objc func cellTapped() {
+        // Simulate focus behavior for iOS
+        self.userInterfaceStyleChanged()
+    }
+    #endif
     
     func startActivityIndicator() {
         self.loadingSpinner?.center = self.playerContainerView.center
@@ -78,6 +91,7 @@ class ChannelPlayerCollectionViewCell: BaseCollectionViewCell {
         self.loadingSpinner?.center = self.playerContainerView.center
     }
     
+    #if os(tvOS)
     override func didUpdateFocus(in context: UIFocusUpdateContext, with coordinator: UIFocusAnimationCoordinator) {
         self.userInterfaceStyleChanged()
         
@@ -101,6 +115,7 @@ class ChannelPlayerCollectionViewCell: BaseCollectionViewCell {
             self.hideOptionsMenu()
         }
     }
+    #endif
     
     func showOptionsMenu() {
         print("Showing options menu")

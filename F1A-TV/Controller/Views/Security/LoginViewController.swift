@@ -21,11 +21,11 @@ class LoginViewController: BaseViewController, AuthDataLoadedProtocol, DeviceReg
     }
     
     func setupView() {
-        self.loginTitleLabel.font = UIFont(name: "Formula1-Display-Bold", size: 100)
-        self.emailTitleLabel.font = UIFont(name: "Formula1-Display-Bold", size: 40)
-        self.passwordTitleLabel.font = UIFont(name: "Formula1-Display-Bold", size: 40)
-        self.emailTextField.font = UIFont(name: "Titillium-Regular", size: 38)
-        self.passwordTextField.font = UIFont(name: "Titillium-Regular", size: 38)
+        self.loginTitleLabel.font = UIFont(name: "Formula1-Display-Bold", size: 30)
+        self.emailTitleLabel.font = UIFont(name: "Formula1-Display-Bold", size: 20)
+        self.passwordTitleLabel.font = UIFont(name: "Formula1-Display-Bold", size: 20)
+        self.emailTextField.font = UIFont(name: "Titillium-Regular", size: 19)
+        self.passwordTextField.font = UIFont(name: "Titillium-Regular", size: 19)
         
         self.loginTitleLabel.text = "login_title".localizedString
         self.emailTitleLabel.text = "login_email_title".localizedString
@@ -35,6 +35,8 @@ class LoginViewController: BaseViewController, AuthDataLoadedProtocol, DeviceReg
         
         self.emailTextField.text = CredentialHelper.instance.getDeviceRegistration().sessionSummary.email
         self.passwordTextField.text = ""
+        
+        self.view.backgroundColor = .black
         
         self.fetchCookieFromBrowserWindow()
     }

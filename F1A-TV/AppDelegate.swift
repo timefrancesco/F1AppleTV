@@ -29,6 +29,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             print(error.localizedDescription)
         }
         
+        // Platform-specific initialization
+        #if os(iOS)
+        print("Running on iOS - \(PlatformUtil.isPad ? "iPad" : "iPhone")")
+        #elseif os(tvOS)
+        print("Running on tvOS")
+        #endif
+        
         return true
     }
 

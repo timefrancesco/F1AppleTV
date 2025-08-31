@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder.AppleTV.Storyboard" version="3.0" toolsVersion="19528" targetRuntime="AppleTV" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="zrc-Yr-C9P">
-    <device id="appleTV" appearance="dark"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19528" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="zrc-Yr-C9P">
+    <device id="ipad12_9" appearance="dark"/>
     <dependencies>
-        <deployment identifier="tvOS"/>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -125,7 +125,6 @@
                         </connections>
                     </collectionView>
                     <connections>
-                        <outlet property="tabBarObservedScrollView" destination="6Lz-PX-RpV" id="dip-Oh-rUf"/>
                     </connections>
                 </collectionViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="lq1-kS-wj2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -194,7 +193,6 @@
                     </collectionView>
                     <navigationItem key="navigationItem" id="bqi-SK-bYG"/>
                     <connections>
-                        <outlet property="tabBarObservedScrollView" destination="0vm-Ni-00g" id="1Bf-bC-Fwf"/>
                     </connections>
                 </collectionViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Mrb-Kv-dkF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -509,7 +507,6 @@
                         </connections>
                     </tableView>
                     <connections>
-                        <outlet property="tabBarObservedScrollView" destination="Rgz-v9-s0O" id="sfi-dh-1P7"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="CdN-Py-Gam" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

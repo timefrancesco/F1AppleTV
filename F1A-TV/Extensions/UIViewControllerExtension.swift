@@ -26,6 +26,7 @@ extension UIViewController {
     }
     
     func presentFullscreen(viewController: UIViewController) {
+        viewController.modalPresentationStyle = .pageSheet
         self.present(viewController, animated: true)
     }
 }

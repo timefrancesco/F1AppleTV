@@ -13,9 +13,9 @@ class DeviceRegistrationRequestDeviceDto: Codable {
     var physicalDeviceTypeCode: Int
 
     init() {
-        self.deviceTypeCode = 12 //10 -> iPhone, 11 -> iPad, 12 -> AppleTV
-        self.deviceId = "\(UUID().uuidString)-tvOS"
-        self.physicalDeviceTypeCode = 1002
+        self.deviceTypeCode = PlatformUtil.deviceTypeCode //10 -> iPhone, 11 -> iPad, 12 -> AppleTV
+        self.deviceId = "\(UUID().uuidString)-\(PlatformUtil.deviceIdSuffix)"
+        self.physicalDeviceTypeCode = PlatformUtil.physicalDeviceTypeCode
     }
     
     init(deviceTypeCode: Int, deviceId: String, physicalDeviceTypeCode: Int) {

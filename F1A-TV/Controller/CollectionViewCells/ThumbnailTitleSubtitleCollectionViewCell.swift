@@ -101,9 +101,11 @@ class ThumbnailTitleSubtitleCollectionViewCell: BaseCollectionViewCell {
         }
     }
     
+    #if os(tvOS)
     override func didUpdateFocus(in context: UIFocusUpdateContext, with coordinator: UIFocusAnimationCoordinator) {
         self.userInterfaceStyleChanged()
     }
+    #endif
     
     func applyImage(pictureId: String, imageView: UIImageView) {
         let width = 1920

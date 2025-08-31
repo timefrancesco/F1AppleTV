@@ -1,5 +1,5 @@
 {
-  "originHash" : "ac1417f0ddb78fa120aece51b9e81c761fc457256a786b5779e7efcd9a41fb82",
+  "originHash" : "d222a1dcfd97b2e1d39c500c7f4522f8f9cd5da02dc1fe693ac769154d92d760",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/Alamofire/Alamofire.git",
       "state" : {
         "branch" : "master",
-        "revision" : "9b5bd5be3c2d451006ca16b286cf1ed30f434b9c"
+        "revision" : "46249e016881b96846025ed8c2e5045a822af3fe"
       }
     },
     {
@@ -16,7 +16,7 @@
       "location" : "https://github.com/onevcat/Kingfisher.git",
       "state" : {
         "branch" : "master",
-        "revision" : "6fd05f7d8c0bc70fd5eaac93d239f186688fbf9a"
+        "revision" : "e04d865097c1e6e2e4e8bab1368a7a4846b127b9"
       }
     },
     {
@@ -26,15 +26,6 @@
       "state" : {
         "branch" : "main",
         "revision" : "30c92f0992888e7b249e788405ac31e2103f5c69"
-      }
-    },
-    {
-      "identity" : "spalert",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/NoahFetz/SPAlert.git",
-      "state" : {
-        "branch" : "tvOS",
-        "revision" : "93bb4df089e6a85ef76f0d5876385e3283ba38e3"
       }
     }
   ],

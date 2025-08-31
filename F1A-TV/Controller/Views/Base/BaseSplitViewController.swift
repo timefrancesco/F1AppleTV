@@ -21,7 +21,11 @@ class BaseSplitViewController: UISplitViewController {
         self.backgroundImageView?.contentMode = .scaleAspectFill
         self.view.insertSubview(self.backgroundImageView ?? UIView(), at: 0)
         
+        #if os(tvOS)
         let blurEffect = UIBlurEffect(style: .extraDark)
+        #else
+        let blurEffect = UIBlurEffect(style: .dark)
+        #endif
         let blurEffectView = UIVisualEffectView(effect: blurEffect)
         blurEffectView.alpha = 0.8
         blurEffectView.frame = self.view.bounds

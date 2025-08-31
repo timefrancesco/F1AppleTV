@@ -94,7 +94,9 @@ class TemplateTableViewCell: BaseTableViewCell {
         }
     }
     
+    #if os(tvOS)
     override func didUpdateFocus(in context: UIFocusUpdateContext, with coordinator: UIFocusAnimationCoordinator) {
         self.userInterfaceStyleChanged()
     }
+    #endif
 }

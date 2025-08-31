@@ -34,6 +34,7 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
         /*let mosaicLayout = FMMosaicLayoutCopy()
         self.collectionView?.collectionViewLayout = mosaicLayout*/
         
+        #if os(tvOS)
         let playPauseGesture = UITapGestureRecognizer(target: self, action: #selector(self.playPausePressed))
         playPauseGesture.allowedPressTypes = [NSNumber(value: UIPress.PressType.playPause.rawValue)]
         self.collectionView.addGestureRecognizer(playPauseGesture)
@@ -42,14 +43,19 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
         let menuGesture = UITapGestureRecognizer(target: self, action: #selector(self.menuPressed))
         menuGesture.allowedPressTypes = [NSNumber(value: UIPress.PressType.menu.rawValue)]
         self.collectionView.addGestureRecognizer(menuGesture)
+        #else
+        // iOS-specific gesture handling
+        let doubleTapGesture = UITapGestureRecognizer(target: self, action: #selector(self.playPausePressed))
+        doubleTapGesture.numberOfTapsRequired = 2
+        self.collectionView.addGestureRecognizer(doubleTapGesture)
         
-//        let panGestureRecognizer = UIPanGestureRecognizer(target: self, action: #selector(self.panGesturePerformed))
-//        self.collectionView.addGestureRecognizer(panGestureRecognizer)
+        // Add navigation bar for iOS
+        if navigationController?.navigationBar != nil {
+            let backButton = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(self.menuPressed))
+            navigationItem.leftBarButtonItem = backButton
+        }
+        #endif
         
-//        let swipeDownRecognizer = UISwipeGestureRecognizer(target: self, action: #selector(self.swipeDownRecognized))
-//        swipeDownRecognizer.direction = .down
-//        self.collectionView.addGestureRecognizer(swipeDownRecognizer)
-
         let swipeUpRecognizer = UISwipeGestureRecognizer(target: self, action: #selector(self.swipeUpRegognized))
         swipeUpRecognizer.direction = .up
         self.collectionView.addGestureRecognizer(swipeUpRecognizer)
@@ -176,7 +182,11 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
                         playerItem.player = AVPlayer(playerItem: playerItem.playerItem)
                         playerItem.player?.appliesMediaSelectionCriteriaAutomatically = false
                         
-                        self.setPreferredDisplayCriteria(displayCriteria: playerItem.playerAsset?.preferredDisplayCriteria)
+                        #if os(tvOS)
+                        #if os(tvOS)
+            self.setPreferredDisplayCriteria(displayCriteria: playerItem.playerAsset?.preferredDisplayCriteria)
+            #endif
+                        #endif
                     }
                     /*}
                      }
@@ -212,7 +222,9 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
                 self.playFromStart = false
             }
             
+            #if os(tvOS)
             self.setPreferredDisplayCriteria(displayCriteria: playerItem.playerAsset?.preferredDisplayCriteria)
+            #endif
             
             self.playerItems[index] = playerItem
             
@@ -223,7 +235,9 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
     func fullscreenPlayerDidDismiss() {
         if let syncPlayerItem = self.playerItems.first(where: {$0.id == self.fullscreenPlayerId}) {
             self.syncAllPlayers(with: syncPlayerItem)
+            #if os(tvOS)
             self.setPreferredDisplayCriteria(displayCriteria: syncPlayerItem.playerAsset?.preferredDisplayCriteria)
+            #endif
         }else{
             self.playAll()
         }
@@ -294,12 +308,24 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
     }
     
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        #if os(tvOS)
         if(self.playerItems.isEmpty) {
             self.showChannelSelectorOverlay()
             return
         }
         
         self.showControlStripOverlay()
+        #else
+        // Handle iOS selection for player items
+        if collectionView == self.collectionView {
+            if !self.playerItems.isEmpty {
+                self.lastFocusedPlayer = indexPath
+                self.showControlStripOverlay()
+            } else {
+                self.showChannelSelectorOverlay()
+            }
+        }
+        #endif
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
@@ -314,6 +340,7 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
         return CGSize(width: width, height: width/16*9)
     }
     
+    #if os(tvOS)
     override func collectionView(_ collectionView: UICollectionView, didUpdateFocusIn context: UICollectionViewFocusUpdateContext, with coordinator: UIFocusAnimationCoordinator) {
         if collectionView == self.collectionView {
             if(self.playerItems.isEmpty){
@@ -332,6 +359,8 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
             }
         }
     }
+    #endif
+    
     
     func waitForPlayerReadyToPlay(playerItem: PlayerItem){
         if let player = playerItem.player {
@@ -544,7 +573,9 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
         self.reportCurrentPlayTime()
         
         self.pauseAll()
+        #if os(tvOS)
         self.setPreferredDisplayCriteria(displayCriteria: nil)
+        #endif
         self.dismiss(animated: true)
     }
     
@@ -650,10 +681,12 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
         }
     }
     
+    #if os(tvOS)
     func setPreferredDisplayCriteria(displayCriteria: AVDisplayCriteria?) {
         let displayNamager = UserInteractionHelper.instance.getKeyWindow().avDisplayManager
         displayNamager.preferredDisplayCriteria = displayCriteria
     }
+    #endif
     
     func reportCurrentPlayTime() {
         if let firstItem = self.playerItems.first ,let contentId = firstItem.contentItem.container.contentId, let contentSubType = firstItem.contentItem.container.metadata?.contentSubtype, let playerDuration = firstItem.player?.currentTime() {

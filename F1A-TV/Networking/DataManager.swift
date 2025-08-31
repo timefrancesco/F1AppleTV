@@ -7,7 +7,10 @@
 
 import Foundation
 import Alamofire
+#if os(tvOS)
 import SPAlert
+#endif
+import UIKit
 
 class DataManager: RequestInterceptor {
     static let instance = DataManager()
@@ -23,7 +26,7 @@ class DataManager: RequestInterceptor {
     
     init() {
         let configuration = URLSessionConfiguration.af.default
-        configuration.httpAdditionalHeaders = ["User-Agent" : "F1TV-tvOS Darwin"]
+        configuration.httpAdditionalHeaders = ["User-Agent" : PlatformUtil.userAgent]
         self.alamofireSession = Session(configuration: configuration)
         self.loadFairPlayCertificate()
     }
@@ -309,6 +312,19 @@ class DataManager: RequestInterceptor {
         print(outputErrorMessage)
         print("Underlying error: \(String(describing: afError.underlyingError))")
         
+        #if os(tvOS)
         SPAlert.present(title: "error".localizedString, message: outputErrorMessage, preset: .error)
+        #else
+        // iOS fallback - use system alert
+        DispatchQueue.main.async {
+            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+               let window = windowScene.windows.first,
+               let rootViewController = window.rootViewController {
+                let alert = UIAlertController(title: "error".localizedString, message: outputErrorMessage, preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                rootViewController.present(alert, animated: true)
+            }
+        }
+        #endif
     }
 }

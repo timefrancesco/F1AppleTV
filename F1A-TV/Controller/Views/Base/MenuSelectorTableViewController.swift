@@ -83,6 +83,7 @@ class MenuSelectorTableViewController: BaseTableViewController {
         
         cell.unselectedBackgroundColor = .clear
         cell.userInterfaceStyleChanged()
+        cell.backgroundColor = .clear
         
         let menuTitleLabel = UILabel()
         menuTitleLabel.font = UIFont(name: "Formula1-Display-Bold", size: 38)
@@ -121,6 +122,7 @@ class MenuSelectorTableViewController: BaseTableViewController {
         return cell
     }
     
+    #if os(tvOS)
     override func tableView(_ tableView: UITableView, didUpdateFocusIn context: UITableViewFocusUpdateContext, with coordinator: UIFocusAnimationCoordinator) {
         if(context.nextFocusedIndexPath == nil) {
             //Not on tableView
@@ -173,6 +175,47 @@ class MenuSelectorTableViewController: BaseTableViewController {
                 print("No action")
             }
         })
+    }
+    #endif
+    
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        #if os(iOS)
+        // Handle iOS selection manually since there's no focus system
+        selectedMenuItem = indexPath.row
+        
+        switch indexPath.row {
+        case 0:
+            self.featuredViewController = self.createPageViewController(pageUri: self.buildPageUri(pageId: MenuPageType.Home.getPageId()))
+            self.splitViewController?.showDetailViewController(self.featuredViewController ?? UIViewController(), sender: self)
+            
+        case 1:
+            self.currentSeasonViewController = self.createPageViewController(pageUri: self.buildPageUri(pageId: MenuPageType.CurrentSeason.getPageId()))
+            self.splitViewController?.showDetailViewController(self.currentSeasonViewController ?? UIViewController(), sender: self)
+            
+        case 2:
+            self.archiveViewController = self.createPageViewController(pageUri: self.buildPageUri(pageId: MenuPageType.Archive.getPageId()))
+            self.splitViewController?.showDetailViewController(self.archiveViewController ?? UIViewController(), sender: self)
+            
+        case 3:
+            self.showsViewController = self.createPageViewController(pageUri: self.buildPageUri(pageId: MenuPageType.Shows.getPageId()))
+            self.splitViewController?.showDetailViewController(self.showsViewController ?? UIViewController(), sender: self)
+            
+        case 4:
+            self.docsViewController = self.createPageViewController(pageUri: self.buildPageUri(pageId: MenuPageType.Docs.getPageId()))
+            self.splitViewController?.showDetailViewController(self.docsViewController ?? UIViewController(), sender: self)
+            
+        case 5:
+            self.accountViewController = self.getViewControllerWith(viewIdentifier: ConstantsUtil.accountOverviewViewController) as? AccountOverviewViewController
+            self.splitViewController?.showDetailViewController(self.accountViewController ?? UIViewController(), sender: self)
+            
+        case 6:
+            self.settingsViewController = SettingsOverviewTableViewController()
+            self.splitViewController?.showDetailViewController(self.settingsViewController ?? UIViewController(), sender: self)
+            
+        default:
+            print("No action")
+        }
+        #endif
     }
     
     override func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {

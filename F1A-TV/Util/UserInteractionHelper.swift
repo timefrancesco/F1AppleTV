@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import SPAlert
+//import SPAlert
 
 class UserInteractionHelper {
     static let instance = UserInteractionHelper()
@@ -26,11 +26,11 @@ class UserInteractionHelper {
     }
     
     func showSuccess(title: String, message: String) {
-        SPAlert.present(title: title, message: message, preset: .done)
+//        SPAlert.present(title: title, message: message, preset: .done)
     }
     
     func showError(title: String, message: String) {
-        SPAlert.present(title: title, message: message, preset: .error)
+//        SPAlert.present(title: title, message: message, preset: .error)
     }
     
     func showAlert(title: String, message: String) {

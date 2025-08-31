@@ -15,7 +15,7 @@ struct DeviceRegistrationRequestDto: Codable {
     
     init() {
         self.physicalDevice = DeviceRegistrationRequestDeviceDto()
-        self.nickname = "VroomTV tvOS"
+        self.nickname = PlatformUtil.deviceNickname
         self.login = ""
         self.password = ""
     }
