@@ -1,12 +1,12 @@
 {
   "images" : [
     {
-      "filename" : "back_240.png",
+      "filename" : "Rectangle 8.jpg",
       "idiom" : "tv",
       "scale" : "1x"
     },
     {
-      "filename" : "back_480.png",
+      "filename" : "Rectangle 8-2.jpg",
       "idiom" : "tv",
       "scale" : "2x"
     }

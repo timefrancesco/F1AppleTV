@@ -63,8 +63,21 @@ class PlayerCollectionViewController: BaseCollectionViewController, UICollection
         self.channelItems = channelItems
         self.playFromStart = playFromStart ?? false
         
-        for mainChannel in self.channelItems.filter({$0.container.metadata?.channelType == .MainFeed}) {
-            self.loadStreamEntitlement(channelItem: mainChannel)
+        //try to load f1tv channel first
+        var channelsToLoad = self.channelItems.filter({$0.container.metadata?.channelType == .AdditionalFeed})
+        
+        //if no f1tv channel, load main feed
+        if channelsToLoad.count > 0 {
+            if let f1tvChannel = channelsToLoad.filter({ $0.container.metadata?.title == "F1 LIVE" }).first {
+                self.loadStreamEntitlement(channelItem: f1tvChannel)
+            } else {
+                self.loadStreamEntitlement(channelItem: channelsToLoad[0])
+            }
+        } else {
+            channelsToLoad = self.channelItems.filter({$0.container.metadata?.channelType == .MainFeed})
+            for mainChannel in channelsToLoad {
+                self.loadStreamEntitlement(channelItem: mainChannel)
+            }
         }
     }
     
